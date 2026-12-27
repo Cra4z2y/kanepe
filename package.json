@@ -1,0 +1,12 @@
+{
+  "name": "kanepe",
+  "version": "0.1.0",
+  "description": "PC'yi televizyona, telefonu kumandaya çevirir.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  }
+}

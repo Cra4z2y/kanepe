@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overscroll-behavior: none; }
+body {
+  --bg: #16302f; --key: rgb(255 255 255 / .13); --press: rgb(255 255 255 / .34);
+  background: var(--bg); color: #fff; transition: background-color .4s ease-out;
+  font: 16px/1.35 "Roboto Condensed", "Roboto", Bahnschrift, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+button, input { font: inherit; color: inherit; border: 0; border-radius: 12px; }
+button { background: var(--key); min-height: 52px; padding: 0 14px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:active, button.held { background: var(--press); }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+input { width: 100%; min-height: 52px; padding: 0 16px; background: rgb(0 0 0 / .3); }
+input::placeholder { color: rgb(255 255 255 / .65); }
+svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+#app { height: 100%; display: flex; flex-direction: column; max-width: 520px; margin: auto; }
+header { padding: 18px 20px 6px; }
+h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sub { opacity: .8; min-height: 1.35em; }
+main { flex: 1; min-height: 0; padding: 10px 20px; overflow-y: auto; }
+nav { display: flex; background: rgb(0 0 0 / .25); }
+nav button { flex: 1; background: none; border-radius: 0; min-height: 60px; opacity: .72; }
+nav button.on { opacity: 1; font-weight: 700; box-shadow: inset 0 3px #fff; }
+
+/* kumanda */
+#tab-remote { display: flex; flex-direction: column; gap: 10px; }
+#pads { flex: 1; min-height: 200px; display: grid; place-items: center; container-type: size; }
+#dpad { position: relative; width: min(100cqw, 100cqh, 340px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--key); }
+/* Her yön, merkezden kenara uzanan bir daire dilimi. */
+#dpad button { position: absolute; inset: 0; background: none; border-radius: 0; padding: 11%; min-height: 0; display: grid; outline: none; }
+#dpad .u { clip-path: polygon(0 0, 100% 0, 50% 50%); place-items: start center; }
+#dpad .r { clip-path: polygon(100% 0, 100% 100%, 50% 50%); place-items: center end; }
+#dpad .d { clip-path: polygon(100% 100%, 0 100%, 50% 50%); place-items: end center; }
+#dpad .l { clip-path: polygon(0 100%, 0 0, 50% 50%); place-items: center start; }
+#dpad .o { inset: 32%; padding: 0; z-index: 1; place-items: center; border-radius: 50%; background: #fff; color: var(--bg); font-size: 24px; font-weight: 700; }
+#dpad button:active, #dpad button.held, #dpad button:focus-visible { background: var(--press); }
+#dpad .o:active, #dpad .o.held, #dpad .o:focus-visible { background: rgb(255 255 255 / .75); }
+#touch { width: 100%; height: 100%; border-radius: 20px; background: var(--key); display: grid; place-items: center; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+#touch span { opacity: .7; pointer-events: none; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keys button { padding: 0 4px; }
+#typing { display: flex; gap: 8px; }
+#typing input { min-width: 0; flex: 1; }
+
+/* uygulamalar */
+#apps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#apps button { min-height: 84px; font-size: 20px; font-weight: 700; background: var(--c); color: var(--i); }
+#apps button:active { opacity: .7; }
+#apps button.on { outline: 3px solid #fff; outline-offset: -7px; }
+.wide { width: 100%; margin-top: 14px; }
+
+/* kanallar */
+ul { list-style: none; padding: 0; }
+#channels { margin: 10px 0; }
+#channels li { display: flex; align-items: center; gap: 4px; }
+#channels .ch { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; background: none; min-height: 60px; padding: 0 6px; }
+#channels .ch:active { background: var(--key); }
+#channels .ch.on { background: #fff; color: var(--bg); }
+#channels img, #channels i { width: 44px; height: 32px; object-fit: contain; flex: none; }
+#channels span { min-width: 0; }
+#channels b, #channels small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#channels small { opacity: .75; }
+.fav { background: none; width: 52px; padding: 0; display: grid; place-items: center; }
+.fav svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.fav.on svg { fill: #fff; }
+.more { padding: 12px 6px; opacity: .8; }
+summary { padding: 16px 6px; font-weight: 700; }
+#playlists li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px; }
+#playlists small { display: block; opacity: .8; }
+#add { display: grid; gap: 8px; margin-top: 8px; }
+
+#pair { min-height: 100%; max-width: 420px; margin: auto; padding: 24px; display: grid; align-content: center; gap: 16px; }
+#pair h1 { white-space: normal; }
+#pin { font-size: 44px; min-height: 84px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pair button { background: #fff; color: #16302f; font-weight: 700; min-height: 58px; }
+
+#toast { position: fixed; left: 20px; right: 20px; bottom: 84px; padding: 14px 18px; border-radius: 12px; background: #fff; color: #111; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,81 @@
+/* 1rem = 1920 px genişlikte 20 px. Her şey ekranla birlikte büyür. */
+html { font-size: calc(100vw / 96); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  --bg: #16302f;
+  height: 100vh; overflow: hidden; cursor: default;
+  background: var(--bg); color: #fff;
+  font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  transition: background-color .45s ease-out;
+}
+header {
+  position: absolute; inset: 2.7rem 4.8rem auto; z-index: 1;
+  display: flex; align-items: baseline; gap: 2rem; font-size: 1.5rem;
+}
+.brand { font-weight: 600; font-size: 1.8rem; }
+#remotes { flex: 1; opacity: .75; }
+#clock { font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+.live header { display: none; }
+
+/* ---- ana ekran ---- */
+#home { height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 3rem; }
+#hero { padding: 0 4.8rem 3rem; }
+#title { font-size: 11rem; line-height: .95; font-weight: 600; font-stretch: 75%; letter-spacing: -.02em; white-space: nowrap; }
+#note { font-size: 1.9rem; margin-top: 1rem; opacity: .85; }
+.row + .row { margin-top: 1.2rem; }
+.row h2 { font-size: 1.4rem; font-weight: 400; padding: 0 4.8rem; opacity: .85; }
+.strip { display: flex; gap: 1.7rem; padding: 1.1rem 4.8rem; width: max-content; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+.tile {
+  width: 15rem; height: 8.6rem; flex: none; border-radius: .7rem; padding: 1rem;
+  display: grid; place-items: center; text-align: center; overflow: hidden;
+  background: var(--c); color: var(--i);
+  font-size: 2.1rem; font-weight: 600; line-height: 1.05;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.tile.on { transform: scale(1.07); outline: .3rem solid #fff; outline-offset: .3rem; }
+.tile.ch { height: 6rem; width: 12rem; font-size: 1.35rem; background: rgb(0 0 0 / .32); color: #fff; }
+.tile img { max-width: 80%; max-height: 3.8rem; object-fit: contain; }
+
+/* ---- eşleşme ---- */
+#pair { height: 100vh; display: grid; align-content: center; padding: 0 4.8rem; }
+#pair h1 { font-size: 5.5rem; font-weight: 600; font-stretch: 75%; }
+#pair ol { font-size: 1.9rem; line-height: 1.7; margin: 1.5rem 0 2.5rem; padding-left: 2.2rem; }
+#pin { font-size: 11rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+#pairinfo { font-size: 1.6rem; margin: 2rem 0 1.4rem; opacity: .85; }
+#forget { font: inherit; font-size: 1.5rem; padding: .8rem 1.6rem; border: 0; border-radius: .7rem; background: #fff; color: #16302f; outline: none; }
+
+/* ---- canlı TV ---- */
+#live { position: fixed; inset: 0; background: #000; }
+#video { width: 100%; height: 100%; object-fit: contain; }
+#guide {
+  position: absolute; inset: 0 auto 0 0; width: 36rem; padding: 3rem 0 2rem;
+  background: #16302f; display: flex; flex-direction: column;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+#live:not(.guide) #guide { transform: translateX(-100%); }
+#guide h2 { font-size: 3rem; font-weight: 600; font-stretch: 75%; padding: 0 3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#groupcount { padding: .3rem 3rem 1.4rem; font-size: 1.3rem; opacity: .75; }
+#list { list-style: none; padding: 0; flex: 1; overflow: hidden; }
+#list li { height: 4.2rem; padding: 0 3rem; display: flex; align-items: center; gap: 1.2rem; font-size: 1.7rem; }
+#list li.on { background: #fff; color: #16302f; }
+#list li.now::after { content: "oynuyor"; margin-left: auto; font-size: 1.2rem; opacity: .75; }
+#list img, #list i { width: 3.4rem; height: 2.4rem; object-fit: contain; flex: none; }
+#list span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hint { padding: 1.4rem 3rem 0; font-size: 1.3rem; opacity: .75; }
+#osd {
+  position: absolute; left: 4.8rem; bottom: 4rem; padding: 1.2rem 2rem; border-radius: .7rem;
+  background: rgb(0 0 0 / .78); display: flex; gap: 1.5rem; align-items: baseline;
+  opacity: 0; transition: opacity .3s;
+}
+.guide #osd { left: 39rem; }
+#osd.on { opacity: 1; }
+#osdname { font-size: 2.4rem; font-weight: 600; }
+#osdmsg { font-size: 1.5rem; opacity: .85; }
+
+#toast {
+  position: fixed; top: 7rem; right: 4.8rem; max-width: 40rem; padding: 1.2rem 1.8rem; border-radius: .7rem;
+  background: #fff; color: #111; font-size: 1.6rem; opacity: 0; transition: opacity .25s;
+}
+#toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

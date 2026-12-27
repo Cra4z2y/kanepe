@@ -1,0 +1,14 @@
+[
+  { "id": "youtube", "name": "YouTube", "note": "Televizyon arayüzüyle açılır", "url": "https://www.youtube.com/tv", "color": "#ff0033", "ink": "#ffffff", "bg": "#4a0613", "nav": "keys", "ua": "Mozilla/5.0 (PS4; Leanback Shell) Gecko/20100101 Firefox/65.0 LeanbackShell/01.00.01.75 Sony PS4/ (PS4, , no, CH)" },
+  { "id": "netflix", "name": "Netflix", "note": "Dizi ve film", "url": "https://www.netflix.com/browse", "color": "#b00610", "ink": "#ffffff", "bg": "#380408" },
+  { "id": "prime", "name": "Prime Video", "note": "Dizi, film ve spor", "url": "https://www.primevideo.com/", "color": "#1a98ff", "ink": "#04121f", "bg": "#07304f" },
+  { "id": "tvplus", "name": "TV+", "note": "Turkcell canlı yayın ve arşiv", "url": "https://tvplus.com.tr/", "color": "#ffc900", "ink": "#1c1700", "bg": "#4b3a00" },
+  { "id": "spotify", "name": "Spotify", "note": "Müzik ve podcast", "url": "https://open.spotify.com/", "color": "#1ed760", "ink": "#04170a", "bg": "#0a3f20" },
+  { "id": "disney", "name": "Disney+", "note": "Disney, Pixar, Marvel, Star Wars", "url": "https://www.disneyplus.com/", "color": "#0c7489", "ink": "#ffffff", "bg": "#05303a" },
+  { "id": "hbomax", "name": "HBO Max", "note": "HBO dizileri ve filmler", "url": "https://play.hbomax.com/", "color": "#5a35d6", "ink": "#ffffff", "bg": "#20115a" },
+  { "id": "appletv", "name": "Apple TV", "note": "Apple yapımları", "url": "https://tv.apple.com/", "color": "#e9e9ec", "ink": "#111113", "bg": "#33353a" },
+  { "id": "tabii", "name": "tabii", "note": "TRT'nin yayın platformu", "url": "https://www.tabii.com/", "color": "#17c3a2", "ink": "#031a15", "bg": "#07413a" },
+  { "id": "exxen", "name": "Exxen", "note": "Dizi, program ve spor", "url": "https://www.exxen.com/", "color": "#ffd400", "ink": "#1b1600", "bg": "#443900" },
+  { "id": "gain", "name": "GAİN", "note": "Kısa ve uzun yerli içerik", "url": "https://www.gain.tv/", "color": "#f0413a", "ink": "#ffffff", "bg": "#4c1210" },
+  { "id": "twitch", "name": "Twitch", "note": "Canlı yayıncılar", "url": "https://www.twitch.tv/", "color": "#9146ff", "ink": "#ffffff", "bg": "#2e1259" }
+]

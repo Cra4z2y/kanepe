@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kanepe</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: http: https:; img-src http: https:; media-src http: https: blob:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<header>
+  <span class="brand">kanepe</span>
+  <span id="remotes"></span>
+  <time id="clock"></time>
+</header>
+
+<main id="home">
+  <section id="hero"><h1 id="title"></h1><p id="note"></p></section>
+  <div id="rows"></div>
+</main>
+
+<main id="pair" hidden>
+  <section>
+    <h1>Telefonunu bağla</h1>
+    <ol>
+      <li>Telefonun bu bilgisayarla aynı ağda olsun.</li>
+      <li>Kanepe uygulamasını aç ya da tarayıcıya <b id="address"></b> yaz.</li>
+      <li>Aşağıdaki PIN'i gir.</li>
+    </ol>
+    <div id="pin" aria-label="PIN"></div>
+    <p id="pairinfo"></p>
+    <button id="forget">Bağlı telefonları unut</button>
+  </section>
+</main>
+
+<main id="live" hidden>
+  <video id="video"></video>
+  <div id="osd"><b id="osdname"></b><span id="osdmsg"></span></div>
+  <aside id="guide">
+    <h2 id="group"></h2>
+    <p id="groupcount"></p>
+    <ul id="list"></ul>
+    <p class="hint">◀ ▶ grup değiştirir, OK oynatır</p>
+  </aside>
+</main>
+
+<div id="toast" role="status"></div>
+<script type="module" src="tv.js"></script>
+</body>
+</html>

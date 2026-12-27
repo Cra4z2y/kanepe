@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#16302f">
+<title>Kanepe kumanda</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws:; img-src http: https:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="remote.css">
+</head>
+<body>
+<form id="pair" hidden>
+  <h1>Televizyondaki PIN</h1>
+  <input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-label="6 haneli PIN">
+  <p id="pairmsg">PIN'i televizyonda Kumanda kutusunda bulursun.</p>
+  <button>Bağlan</button>
+</form>
+
+<div id="app" hidden>
+  <header><h1 id="now"></h1><p id="sub"></p></header>
+
+  <main id="tab-remote">
+    <div id="pads">
+      <div id="dpad">
+        <button data-k="up" data-rep class="u" aria-label="Yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+        <button data-k="left" data-rep class="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button data-k="ok" class="o">OK</button>
+        <button data-k="right" data-rep class="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button data-k="down" data-rep class="d" aria-label="Aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div id="touch" hidden><span>Kaydır: imleç<br>Dokun: tıkla<br>İki parmak: sayfayı kaydır</span></div>
+    </div>
+    <div class="keys">
+      <button data-k="back">Geri</button>
+      <button data-k="home">Ana ekran</button>
+      <button id="mode">Fare</button>
+    </div>
+    <div class="keys">
+      <button data-k="voldown" data-rep>Ses −</button>
+      <button data-k="mute">Sessiz</button>
+      <button data-k="volup" data-rep>Ses +</button>
+    </div>
+    <div class="keys">
+      <button data-k="play">Oynat / Dur</button>
+      <button data-k="full">Tam ekran</button>
+      <button id="kbd">Klavye</button>
+    </div>
+    <form id="typing" hidden>
+      <input id="text" autocomplete="off" autocapitalize="off" placeholder="Televizyona yaz" aria-label="Televizyona yazılacak metin">
+      <button type="button" id="bksp" aria-label="Son harfi sil">Sil</button>
+      <button>Gönder</button>
+    </form>
+  </main>
+
+  <main id="tab-apps" hidden><div id="apps"></div><button id="exit" class="wide">Kanepe'yi kapat</button></main>
+
+  <main id="tab-channels" hidden>
+    <input id="search" type="search" placeholder="Kanal ara" aria-label="Kanal ara">
+    <ul id="channels"></ul>
+    <details id="lists">
+      <summary>Kanal listeleri</summary>
+      <ul id="playlists"></ul>
+      <div id="presets"></div>
+      <form id="add">
+        <input id="plname" placeholder="Liste adı" aria-label="Liste adı" autocomplete="off">
+        <input id="plurl" inputmode="url" placeholder="M3U bağlantısı (https://…)" aria-label="M3U bağlantısı" autocomplete="off" autocapitalize="off">
+        <button id="plbtn">Listeyi ekle</button>
+      </form>
+      <button id="refresh" class="wide">Listeleri yenile</button>
+    </details>
+  </main>
+
+  <nav>
+    <button data-tab="remote" class="on">Kumanda</button>
+    <button data-tab="apps">Uygulamalar</button>
+    <button data-tab="channels">Kanallar</button>
+  </nav>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="remote.js"></script>
+</body>
+</html>
