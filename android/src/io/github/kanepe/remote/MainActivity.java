@@ -12,6 +12,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -43,6 +44,7 @@ public class MainActivity extends Activity {
 
     private SharedPreferences prefs;
     private WebView web;
+    private FrameLayout root;
     private LinearLayout finder;
     private TextView status;
     private String host;           // "192.168.1.5:8765"
@@ -54,7 +56,7 @@ public class MainActivity extends Activity {
         prefs = getSharedPreferences("kanepe", MODE_PRIVATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        FrameLayout root = new FrameLayout(this);
+        root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#16302F"));
         root.setOnApplyWindowInsetsListener((v, in) -> {
             if (android.os.Build.VERSION.SDK_INT >= 30) {
@@ -83,6 +85,11 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        w.addJavascriptInterface(new Object() {
+            /** Sayfa rengi değişince durum ve gezinme çubukları da uysun. */
+            @JavascriptInterface
+            public void color(String hex) { runOnUiThread(() -> paint(hex)); }
+        }, "KanepeApp");
         w.setWebChromeClient(new WebChromeClient());
         w.setWebViewClient(new WebViewClient() {
             @Override
@@ -167,6 +174,7 @@ public class MainActivity extends Activity {
     }
 
     private void search() {
+        paint("#16302F");
         loaded = false;
         web.setVisibility(View.GONE);
         finder.setVisibility(View.VISIBLE);
@@ -221,6 +229,16 @@ public class MainActivity extends Activity {
             return true;
         }
         return super.dispatchKeyEvent(e);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void paint(String hex) {
+        int c;
+        try { c = Color.parseColor(hex); } catch (IllegalArgumentException e) { return; }
+        root.setBackgroundColor(c);
+        web.setBackgroundColor(c);
+        getWindow().setStatusBarColor(c);      // Android 15+ bunları yok sayar, orada kök renk görünür
+        getWindow().setNavigationBarColor(c);
     }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }

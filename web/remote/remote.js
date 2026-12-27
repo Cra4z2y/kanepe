@@ -69,6 +69,7 @@ function drawHeader() {
   const bg = app?.bg || (ch ? '#54200a' : '#16302f');
   document.body.style.setProperty('--bg', bg);
   document.querySelector('meta[name=theme-color]').content = bg;
+  window.KanepeApp?.color(bg); // Android uygulamasında sistem çubukları
 }
 function draw() {
   drawHeader();

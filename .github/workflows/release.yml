@@ -1,0 +1,17 @@
+# v* etiketi gönderilince dist/kanepe.apk dosyasını Releases'a koyar.
+name: Sürüm
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/kanepe.apk --title "Kanepe $TAG" --notes "Telefona kanepe.apk dosyasını indirip kur (Android 8 ve üstü). PC tarafı için Source code (zip) dosyasını indir, start.cmd dosyasını çalıştır. Node.js 22 veya üstü gerekir."

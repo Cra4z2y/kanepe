@@ -6,7 +6,8 @@ Windows PC'yi televizyona, telefonu kumandaya çevirir. YouTube, Netflix, Prime 
 
 1. [Node.js 22+](https://nodejs.org) kur. Edge Windows'la gelir, npm paketi gerekmez.
 2. `start.cmd` dosyasını çift tıkla. Windows güvenlik duvarı sorarsa kullandığın ağ türü için izin ver.
-3. Telefonda Kanepe uygulamasını aç ya da tarayıcıya televizyonda yazan adresi yaz, PIN'i gir.
+3. Telefona [kanepe.apk](../../releases/latest/download/kanepe.apk) dosyasını kur (Android 8+) ve aç. Kurmak istemezsen telefonun tarayıcısına televizyonda yazan adresi yaz.
+4. Televizyondaki PIN'i gir.
 
 Her servise bir kez televizyonda giriş yaparsın; oturum `%USERPROFILE%\.kanepe` içindeki ayrı tarayıcı profilinde kalır. Yönetici olarak çalıştırma, gerek yok.
 
@@ -31,6 +32,8 @@ JDK 17+ ve Android SDK (`platforms;android-35`, `build-tools;35.0.0`, `platform-
 
     cd android
     .\build.ps1 -Install
+
+Yayın sürümü `-Release` ile kalıcı anahtarla imzalanır, `dist/kanepe.apk` olarak eklenir ve `v*` etiketi gönderilince Releases'a çıkar.
 
 ## Nasıl çalışır
 
